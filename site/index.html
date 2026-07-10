@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClipCadence — The social loop that learns</title>
+<meta name="description" content="Upload raw media. AI drafts platform-ready posts and clips. You approve. It publishes to YouTube, LinkedIn, X, Facebook, and Instagram, then learns your audience's rhythm.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:title" content="ClipCadence — The social loop that learns">
+<meta property="og:description" content="AI drafts. You approve. It learns your audience.">
+<meta property="og:image" content="https://clipcadence.com/assets/og.png">
+<meta property="og:url" content="https://clipcadence.com">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="ClipCadence home">
+      <svg viewBox="0 0 100 100" role="img" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#0B0B0E"/><rect x="16" y="38" width="9" height="24" rx="4.5" fill="#F0F0EE"/><rect x="31" y="30" width="9" height="40" rx="4.5" fill="#F0F0EE"/><rect x="46" y="20" width="9" height="60" rx="4.5" fill="#8A7CFF"/><rect x="61" y="30" width="9" height="40" rx="4.5" fill="#F0F0EE"/><rect x="76" y="36" width="9" height="28" rx="4.5" fill="#F0F0EE"/></svg>
+      <span class="wm">Clip<b>Cadence</b></span>
+    </a>
+    <nav aria-label="Primary">
+      <div class="nav-links">
+        <a href="#loop">Loop</a>
+        <a href="#features">Features</a>
+        <a href="#platforms">Platforms</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+      <a class="btn btn-ghost" href="#waitlist">Join beta</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Media in · AI drafts · You approve · Publish · Learn</p>
+    <h1>The social loop that learns.</h1>
+    <p class="sub">Upload one recording. ClipCadence drafts platform-ready posts and cuts the clips, you approve everything in one queue, it publishes everywhere, and your own results teach it when to post next.</p>
+
+    <!-- TODO: replace the form action with the real waitlist endpoint before launch -->
+    <form class="waitlist" id="waitlist" action="https://placeholder.clipcadence.com/api/waitlist" method="POST">
+      <label for="email" class="sr-only" style="position:absolute;left:-9999px;">Email address</label>
+      <input type="email" id="email" name="email" placeholder="you@studio.com" required autocomplete="email">
+      <button class="btn btn-primary" type="submit">Join the beta waitlist</button>
+    </form>
+    <p class="fineprint">Free during beta · No spam, one email when your invite is ready</p>
+  </div>
+</section>
+
+<!-- ============ THE LOOP ============ -->
+<section id="loop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Five stages. One closed loop.</h2>
+      <p>Buffer and Hootsuite stop at publish. ClipCadence feeds every result back into the next post.</p>
+    </div>
+    <div class="loop-scroll reveal">
+      <!-- The loop diagram. Also shipped standalone as assets/loop-diagram.svg for social use. -->
+      <svg viewBox="0 0 1200 490" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of the ClipCadence loop: media in, AI drafts, you approve, publish, learn, with results feeding back into drafting.">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#3A3A44"/>
+          </marker>
+          <marker id="arrv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#8A7CFF"/>
+          </marker>
+        </defs>
+        <!-- connectors -->
+        <line x1="225" y1="200" x2="266" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="460" y1="200" x2="501" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="695" y1="200" x2="736" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="930" y1="200" x2="971" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <!-- return path: learn feeds drafting -->
+        <path d="M 1070 244 L 1070 366 Q 1070 406 1030 406 L 405 406 Q 365 406 365 366 L 365 254"
+              fill="none" stroke="#8A7CFF" stroke-width="2.5" stroke-dasharray="7 8" marker-end="url(#arrv)" opacity=".85"/>
+        <text x="717" y="442" font-family="'JetBrains Mono',monospace" font-size="15" letter-spacing="3"
+              text-anchor="middle" fill="#8A7CFF">YOUR RESULTS FEED THE NEXT POST</text>
+        <!-- nodes -->
+        <g class="ln ln1">
+          <rect x="35" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="130" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">01</text>
+          <text x="130" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">Media in</text>
+        </g>
+        <g class="ln ln2">
+          <rect x="270" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="365" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">02</text>
+          <text x="365" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">AI drafts</text>
+        </g>
+        <g class="ln ln3">
+          <rect x="505" y="152" width="190" height="96" rx="16" fill="#141419" stroke="#8A7CFF" stroke-width="2.5"/>
+          <text x="600" y="186" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8A7CFF">03 · HUMAN</text>
+          <text x="600" y="217" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#8A7CFF">You approve</text>
+          <text x="600" y="286" font-family="'Inter',sans-serif" font-size="14" text-anchor="middle" fill="#8B8D96">nothing ships without sign-off</text>
+        </g>
+        <g class="ln ln4">
+          <rect x="740" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="835" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">04</text>
+          <text x="835" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">Publish</text>
+        </g>
+        <g class="ln ln5">
+          <rect x="975" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="1070" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">05</text>
+          <text x="1070" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">Learn</text>
+        </g>
+      </svg>
+    </div>
+    <p class="loop-caption">The violet stage is yours. Everything else is on the beat.</p>
+  </div>
+</section>
+
+<!-- ============ FADE: BLACK INTO LIGHT VIOLET ============ -->
+<div class="fade" aria-hidden="true"></div>
+
+<!-- ============ VIOLET ZONE: FEATURES / PLATFORMS / BUILD IN PUBLIC ============ -->
+<div class="violet-zone">
+
+<section id="features">
+  <div class="wrap">
+
+    <div class="feature reveal">
+      <div>
+        <p class="kicker">Clipping pipeline</p>
+        <h3>One recording becomes many clips.</h3>
+        <p>Drop in a long-form video: a talk, a demo, a podcast. ClipCadence cuts platform-ready clips with ffmpeg, sized and framed for Shorts, Reels, and feed video, each with its own draft caption. An hour of footage turns into a week of posts.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 420 220">
+          <rect x="20" y="30" width="380" height="26" rx="13" fill="#C9C3EC"/>
+          <rect x="20" y="30" width="150" height="26" rx="13" fill="#7A76A0" opacity=".35"/>
+          <line x1="170" y1="16" x2="170" y2="70" stroke="#6A58F0" stroke-width="3"/>
+          <rect x="40" y="110" width="110" height="26" rx="13" fill="#33305A"/>
+          <rect x="165" y="150" width="140" height="26" rx="13" fill="#33305A"/>
+          <rect x="320" y="110" width="80" height="26" rx="13" fill="#33305A"/>
+          <text x="40" y="98" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" fill="#7A76A0">CLIP 01</text>
+          <text x="165" y="196" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" fill="#7A76A0">CLIP 02</text>
+          <text x="320" y="98" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" fill="#7A76A0">CLIP 03</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="feature flip reveal">
+      <div>
+        <p class="kicker">Human approval</p>
+        <h3>AI drafts. You decide.</h3>
+        <p>Every post and clip lands in one approval queue before it goes anywhere. Edit, approve, or reject in seconds. Agencies keep client trust; founders keep their voice. Nothing ships without a human sign-off, ever.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 420 220">
+          <rect x="50" y="22" width="320" height="48" rx="12" fill="#F4F2FD" stroke="#DCD7F2"/>
+          <rect x="40" y="86" width="340" height="56" rx="12" fill="#FFFFFF" stroke="#6A58F0" stroke-width="2"/>
+          <circle cx="76" cy="114" r="13" fill="#6A58F0"/>
+          <path d="M 70 114 l 5 5 l 8 -10" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="104" y="102" width="150" height="9" rx="4.5" fill="#C9C3EC"/>
+          <rect x="104" y="119" width="100" height="9" rx="4.5" fill="#DCD7F2"/>
+          <rect x="284" y="100" width="80" height="28" rx="14" fill="#6A58F0"/>
+          <text x="324" y="119" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="13" text-anchor="middle" fill="#FFFFFF">Approve</text>
+          <rect x="50" y="158" width="320" height="48" rx="12" fill="#F4F2FD" stroke="#DCD7F2"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="feature reveal">
+      <div>
+        <p class="kicker">Posting-time intelligence</p>
+        <h3>Timing learned from your audience, not a chart.</h3>
+        <p>Analytics from every published post feed a recommendation engine trained on your account's own results. Best-time-to-post advice that starts generic and gets sharper every week you use it, per platform, per format.</p>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 420 220">
+          <line x1="30" y1="180" x2="396" y2="180" stroke="#DCD7F2" stroke-width="2"/>
+          <rect x="52"  y="128" width="26" height="52" rx="8" fill="#C9C3EC"/>
+          <rect x="104" y="104" width="26" height="76" rx="8" fill="#C9C3EC"/>
+          <rect x="156" y="140" width="26" height="40" rx="8" fill="#C9C3EC"/>
+          <rect x="208" y="58"  width="26" height="122" rx="8" fill="#6A58F0"/>
+          <rect x="260" y="96"  width="26" height="84" rx="8" fill="#C9C3EC"/>
+          <rect x="312" y="124" width="26" height="56" rx="8" fill="#C9C3EC"/>
+          <text x="221" y="42" font-family="'JetBrains Mono',monospace" font-size="13" letter-spacing="1" text-anchor="middle" fill="#6A58F0">18:40</text>
+          <text x="221" y="204" font-family="'JetBrains Mono',monospace" font-size="11" letter-spacing="1" text-anchor="middle" fill="#7A76A0">YOUR BEST SLOT</text>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PLATFORMS ============ -->
+<section class="platforms" id="platforms">
+  <div class="wrap reveal">
+    <p class="eyebrow">Publishes through official APIs</p>
+    <div class="pill-row">
+      <span class="pill">YouTube</span>
+      <span class="pill">LinkedIn</span>
+      <span class="pill">X</span>
+      <span class="pill">Facebook</span>
+      <span class="pill">Instagram</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUILD IN PUBLIC ============ -->
+<section class="bip">
+  <div class="wrap reveal">
+    <p class="eyebrow">Build in public</p>
+    <blockquote>We run ClipCadence's own social presence on ClipCadence. Every post you see from us went through the loop.</blockquote>
+    <div class="social-row">
+      <a href="https://x.com/clipcadence" rel="noopener">x.com/clipcadence</a>
+      <a href="https://www.linkedin.com/company/clipcadence" rel="noopener">linkedin/clipcadence</a>
+      <a href="https://www.youtube.com/@ClipCadenceHQ" rel="noopener">youtube/@ClipCadenceHQ</a>
+      <a href="https://www.instagram.com/clipcadencehq" rel="noopener">instagram/clipcadencehq</a>
+      <!-- TODO: add Facebook page URL once the username is confirmed -->
+    </div>
+  </div>
+</section>
+
+</div><!-- /violet-zone -->
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer light">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/" aria-label="ClipCadence home" style="margin-bottom:14px;">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#0B0B0E"/><rect x="16" y="38" width="9" height="24" rx="4.5" fill="#F0F0EE"/><rect x="31" y="30" width="9" height="40" rx="4.5" fill="#F0F0EE"/><rect x="46" y="20" width="9" height="60" rx="4.5" fill="#8A7CFF"/><rect x="61" y="30" width="9" height="40" rx="4.5" fill="#F0F0EE"/><rect x="76" y="36" width="9" height="28" rx="4.5" fill="#F0F0EE"/></svg>
+          <span class="wm">Clip<b>Cadence</b></span>
+        </a>
+        <p style="max-width:32ch;margin-top:12px;">Media in. AI drafts. You approve. Publish. Learn.</p>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="data-deletion.html">Data Deletion Instructions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <ul>
+          <li><a href="https://x.com/clipcadence" rel="noopener">X</a></li>
+          <li><a href="https://www.linkedin.com/company/clipcadence" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/@ClipCadenceHQ" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.instagram.com/clipcadencehq" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@clipcadence.com">hello@clipcadence.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Atlantic Frontier Corporations LLC. All rights reserved.</span>
+      <span>clipcadence.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-driven background: the page color itself fades from Studio Black
+  // to light lavender as you scroll through the transition zone.
+  (function () {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bg = document.getElementById('bg');
+    const fade = document.querySelector('.fade');
+    if (reduced || !bg || !fade) return; // static gradient fallback stays
+
+    document.documentElement.classList.add('dynamic');
+
+    // Same ramp as the static gradient: black -> lavender, desaturated midpoints
+    const stops = ['#0B0B0E', '#17152A', '#363156', '#6E68A0', '#A9A3D2', '#ECE9FB']
+      .map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+
+    function ramp(p) {
+      const seg = Math.min(stops.length - 2, Math.floor(p * (stops.length - 1)));
+      const t = p * (stops.length - 1) - seg;
+      const a = stops[seg], b = stops[seg + 1];
+      return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+    }
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      const r = fade.getBoundingClientRect();
+      // 0 while the transition zone is below the viewport; 1 once it has scrolled past
+      const p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (r.height + vh * 0.5)));
+      bg.style.backgroundColor = ramp(p);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  // Reveal-on-scroll (no-op when prefers-reduced-motion)
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>

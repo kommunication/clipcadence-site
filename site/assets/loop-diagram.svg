@@ -1,0 +1,47 @@
+<svg viewBox="-60 -110 1320 660" width="1320" height="660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ClipCadence loop"><rect x="-60" y="-110" width="1320" height="660" fill="#0B0B0E"/><text x="-10" y="-40" font-family="'JetBrains Mono',monospace" font-size="16" letter-spacing="4" fill="#8A7CFF">THE CLIPCADENCE LOOP</text><text x="1260" y="-40" font-family="'JetBrains Mono',monospace" font-size="15" text-anchor="end" fill="#8B8D96">clipcadence.com</text>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#3A3A44"/>
+          </marker>
+          <marker id="arrv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#8A7CFF"/>
+          </marker>
+        </defs>
+        <!-- connectors -->
+        <line x1="225" y1="200" x2="266" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="460" y1="200" x2="501" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="695" y1="200" x2="736" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="930" y1="200" x2="971" y2="200" stroke="#3A3A44" stroke-width="2.5" marker-end="url(#arr)"/>
+        <!-- return path: learn feeds drafting -->
+        <path d="M 1070 244 L 1070 366 Q 1070 406 1030 406 L 405 406 Q 365 406 365 366 L 365 254"
+              fill="none" stroke="#8A7CFF" stroke-width="2.5" stroke-dasharray="7 8" marker-end="url(#arrv)" opacity=".85"/>
+        <text x="717" y="442" font-family="'JetBrains Mono',monospace" font-size="15" letter-spacing="3"
+              text-anchor="middle" fill="#8A7CFF">YOUR RESULTS FEED THE NEXT POST</text>
+        <!-- nodes -->
+        <g>
+          <rect x="35" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="130" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">01</text>
+          <text x="130" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">Media in</text>
+        </g>
+        <g>
+          <rect x="270" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="365" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">02</text>
+          <text x="365" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">AI drafts</text>
+        </g>
+        <g>
+          <rect x="505" y="152" width="190" height="96" rx="16" fill="#141419" stroke="#8A7CFF" stroke-width="2.5"/>
+          <text x="600" y="186" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8A7CFF">03 · HUMAN</text>
+          <text x="600" y="217" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#8A7CFF">You approve</text>
+          <text x="600" y="286" font-family="'Inter',sans-serif" font-size="14" text-anchor="middle" fill="#8B8D96">nothing ships without sign-off</text>
+        </g>
+        <g>
+          <rect x="740" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="835" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">04</text>
+          <text x="835" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">Publish</text>
+        </g>
+        <g>
+          <rect x="975" y="158" width="190" height="84" rx="16" fill="#141419" stroke="#26262C" stroke-width="1.5"/>
+          <text x="1070" y="190" font-family="'JetBrains Mono',monospace" font-size="12" letter-spacing="2" text-anchor="middle" fill="#8B8D96">05</text>
+          <text x="1070" y="220" font-family="'Space Grotesk',sans-serif" font-weight="600" font-size="21" text-anchor="middle" fill="#F0F0EE">Learn</text>
+        </g>
+      </svg>
