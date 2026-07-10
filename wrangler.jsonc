@@ -1,7 +1,18 @@
 {
      "name": "clipcadence-site",
      "compatibility_date": "2026-07-01",
+     "main": "src/index.js",
      "assets": {
        "directory": "./site"
+     },
+     "kv_namespaces": [
+       {
+         "binding": "WAITLIST",
+         "id": "090c277bf45040c2979aae685a8cf0af",
+         "preview_id": "39a2ed1372fe4da7b73f9a65b6234470"
+       }
+     ],
+     "observability": {
+       "enabled": true
      }
 }

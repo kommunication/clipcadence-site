@@ -47,10 +47,11 @@
     <h1>The social loop that learns.</h1>
     <p class="sub">Upload one recording. ClipCadence drafts platform-ready posts and cuts the clips, you approve everything in one queue, it publishes everywhere, and your own results teach it when to post next.</p>
 
-    <!-- TODO: replace the form action with the real waitlist endpoint before launch -->
-    <form class="waitlist" id="waitlist" action="https://placeholder.clipcadence.com/api/waitlist" method="POST">
+    <form class="waitlist" id="waitlist" action="/api/waitlist" method="POST">
       <label for="email" class="sr-only" style="position:absolute;left:-9999px;">Email address</label>
       <input type="email" id="email" name="email" placeholder="you@studio.com" required autocomplete="email">
+      <!-- Honeypot: humans never see or fill this field -->
+      <input type="text" name="company" class="hp" aria-hidden="true" tabindex="-1" autocomplete="off">
       <button class="btn btn-primary" type="submit">Join the beta waitlist</button>
     </form>
     <p class="fineprint">Free during beta · No spam, one email when your invite is ready</p>
@@ -306,6 +307,58 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     update();
+  })();
+
+  // Waitlist form: progressive enhancement over the plain POST fallback
+  (function () {
+    const form = document.getElementById('waitlist');
+    if (!form) return;
+
+    function showConfirm() {
+      form.innerHTML = '<p class="waitlist-confirm" role="status">You’re on the list. One email when your invite is ready.</p>';
+    }
+    function showError(msg) {
+      let err = form.querySelector('.waitlist-error');
+      if (!err) {
+        err = document.createElement('p');
+        err.className = 'waitlist-error';
+        err.setAttribute('role', 'alert');
+        form.appendChild(err);
+      }
+      err.textContent = msg;
+    }
+
+    // No-JS fallback lands back here with a query flag
+    const params = new URLSearchParams(location.search);
+    if (params.get('joined') === '1') {
+      showConfirm();
+    } else if (params.get('error') === 'email') {
+      showError('That email doesn’t look right — check it and try again.');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: form.elements.email.value,
+          company: form.elements.company ? form.elements.company.value : ''
+        })
+      }).then(function (res) {
+        if (res.ok) {
+          showConfirm();
+        } else {
+          btn.disabled = false;
+          showError('That email doesn’t look right — check it and try again.');
+        }
+      }).catch(function () {
+        btn.disabled = false;
+        showError('Something went wrong — please try again.');
+      });
+    });
   })();
 
   // Reveal-on-scroll (no-op when prefers-reduced-motion)
